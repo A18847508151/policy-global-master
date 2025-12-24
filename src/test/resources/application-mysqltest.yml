@@ -1,0 +1,20 @@
+spring:
+	datasource:
+		url: jdbc:mysql://localhost:3306/policy?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+		username: root
+		password: 123456
+		driver-class-name: com.mysql.cj.jdbc.Driver
+	jpa:
+		hibernate:
+			ddl-auto: none
+		show-sql: true
+		properties:
+			hibernate.format_sql: true
+	sql:
+		init:
+			mode: never
+
+# 避免测试环境触发定时或外部调用
+llm:
+	retries: 0
+	timeout-seconds: 10
